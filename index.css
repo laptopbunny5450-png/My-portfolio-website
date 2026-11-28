@@ -8,7 +8,7 @@
     box-sizing: border-box;
     -webkit-user-select: none;
     user-select: none;
-    -webkit-tap-highlight-color: none;
+    -webkit-tap-highlight-color: transparent;
    
 }
 body{
