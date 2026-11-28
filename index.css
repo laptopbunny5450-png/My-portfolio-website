@@ -53,6 +53,8 @@ nav{
     }
    
     -webkit-tap-highlight-color: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 a{
