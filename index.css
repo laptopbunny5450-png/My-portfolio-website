@@ -8,6 +8,7 @@
     box-sizing: border-box;
     -webkit-user-select: none;
     user-select: none;
+    -webkit-tap-highlight-color: none;
    
 }
 body{
@@ -50,6 +51,8 @@ nav{
         gap: 20px;
         cursor: pointer;
     }
+   
+    -webkit-tap-highlight-color: none;
 }
 
 a{
