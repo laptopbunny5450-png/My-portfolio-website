@@ -6,8 +6,8 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    -webkit-user-select: none;
-    user-select: none;
+    -webkit-user-select: transparent;
+    user-select: transparent;
     -webkit-tap-highlight-color: transparent;
    
 }
@@ -19,6 +19,7 @@ body{
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    
     -webkit-tap-highlight-color: none;
     user-select: none;
     -webkit-user-select: none;
@@ -32,6 +33,11 @@ nav{
     background-color: black;
     color: white;
     padding: 5px;
+
+    -webkit-user-select: transparent;
+    user-select: transparent;
+    -webkit-tap-highlight-color: transparent;
+    
     li{
         display: flex;
         text-decoration: none;
