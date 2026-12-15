@@ -3,26 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIGN UP</title>
+    <title>Sign Up</title>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    
-    <form action="" class="card">
+
+    <form class="card" id="signupForm">
 
         <h1>Create account</h1>
-
         <p>Join us and start your journey</p>
 
-        <input type="text" placeholder="full name">
-        <input type="text" placeholder="Email address">
-        <input type="text" placeholder="password">
+        <input 
+            type="text" 
+            name="name"
+            placeholder="Full name"
+            required
+        >
 
-        <button type="button">Sign up</button>
+        <input 
+            type="email" 
+            name="email"
+            placeholder="Email address"
+            required
+        >
+
+        <input 
+            type="password" 
+            name="password"
+            placeholder="Password"
+            minlength="8"
+            required
+        >
+
+        <button type="submit">Sign up</button>
 
         <small>
-            Have an account?  <a href="#">Log in</a>
+            Have an account? <a href="#">Log in</a>
         </small>
+
     </form>
+
+    <script>
+        const signupForm = document.querySelector("#signupForm");
+
+        signupForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(signupForm);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch("http://localhost:3000/signup", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert(result.message);
+                    signupForm.reset();
+                } else {
+                    alert(result.message || "Signup failed");
+                }
+
+            } catch (error) {
+                console.error("Signup error:", error);
+                alert("Server se connection nahi ho paya!");
+            }
+        });
+    </script>
+
 </body>
 </html>
