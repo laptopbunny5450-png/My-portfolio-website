@@ -9,6 +9,8 @@ body{
     min-height: 100vh;
     font: 15px  "Poppins", sans-serif;
     background: #e0e5ec;
+    -webkit-user-select: none;
+    -user-select: none;
 }
 
 .card{
